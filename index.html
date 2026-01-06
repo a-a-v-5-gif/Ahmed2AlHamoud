@@ -1,0 +1,3000 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚡ AhmedPro - مولد برومبتات الأمن السيبراني الاحترافي</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <style>
+        /* متغيرات الألوان الديناميكية */
+        :root {
+            /* الألوان الأساسية */
+            --primary-50: #eff6ff;
+            --primary-100: #dbeafe;
+            --primary-200: #bfdbfe;
+            --primary-300: #93c5fd;
+            --primary-400: #60a5fa;
+            --primary-500: #3b82f6;
+            --primary-600: #2563eb;
+            --primary-700: #1d4ed8;
+            --primary-800: #1e40af;
+            --primary-900: #1e3a8a;
+            
+            /* الألوان الثانوية */
+            --secondary-50: #f8fafc;
+            --secondary-100: #f1f5f9;
+            --secondary-200: #e2e8f0;
+            --secondary-300: #cbd5e1;
+            --secondary-400: #94a3b8;
+            --secondary-500: #64748b;
+            --secondary-600: #475569;
+            --secondary-700: #334155;
+            --secondary-800: #1e293b;
+            --secondary-900: #0f172a;
+            
+            /* ألوان النجاح والتحذير */
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --info: #3b82f6;
+            
+            /* التدرجات */
+            --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-dark: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            --gradient-blue: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            --gradient-purple: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+            --gradient-cyber: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+            
+            /* المتغيرات العامة */
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-card: #ffffff;
+            --bg-sidebar: #1e293b;
+            --bg-header: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            --radius-sm: 0.375rem;
+            --radius: 0.5rem;
+            --radius-md: 0.75rem;
+            --radius-lg: 1rem;
+            --radius-xl: 1.5rem;
+            --radius-2xl: 2rem;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --sidebar-width: 280px;
+            --header-height: 70px;
+        }
+
+        /* الوضع المظلم */
+        .theme-dark {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-card: #1e293b;
+            --bg-sidebar: #0f172a;
+            --bg-header: #1e293b;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --border-color: #334155;
+        }
+
+        /* الوضع الأزرق */
+        .theme-blue {
+            --bg-primary: #eff6ff;
+            --bg-secondary: #dbeafe;
+            --bg-card: #ffffff;
+            --bg-sidebar: #1e40af;
+            --bg-header: #1e40af;
+            --text-primary: #1e3a8a;
+            --text-secondary: #3b82f6;
+            --border-color: #bfdbfe;
+        }
+
+        /* الوضع الأرجواني */
+        .theme-purple {
+            --bg-primary: #faf5ff;
+            --bg-secondary: #f3e8ff;
+            --bg-card: #ffffff;
+            --bg-sidebar: #7c3aed;
+            --bg-header: #7c3aed;
+            --text-primary: #5b21b6;
+            --text-secondary: #8b5cf6;
+            --border-color: #e9d5ff;
+        }
+
+        /* أساسيات الصفحة */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: var(--transition);
+        }
+
+        /* شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 12px;
+            height: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-secondary);
+            border-radius: var(--radius);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-500);
+            border-radius: var(--radius);
+            border: 3px solid var(--bg-secondary);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-600);
+        }
+
+        /* التصميم الرئيسي */
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* الشريط الجانبي */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: var(--bg-sidebar);
+            position: fixed;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition);
+            overflow-y: auto;
+        }
+
+        .sidebar-header {
+            padding: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 1rem;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--gradient-primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, #fff, #bfdbfe);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        /* قائمة التنقل */
+        .nav-menu {
+            padding: 1.5rem;
+        }
+
+        .nav-item {
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 1rem 1.5rem;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            border-radius: var(--radius-lg);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            transform: translateX(-5px);
+        }
+
+        .nav-link.active {
+            background: var(--primary-600);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .nav-link.active::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: white;
+            border-radius: 0 var(--radius) var(--radius) 0;
+        }
+
+        .nav-icon {
+            font-size: 1.25rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        .nav-badge {
+            margin-right: auto;
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        /* المحتوى الرئيسي */
+        .main-content {
+            flex: 1;
+            margin-right: var(--sidebar-width);
+            min-height: 100vh;
+            background: var(--bg-primary);
+            transition: var(--transition);
+        }
+
+        /* الهيدر */
+        .main-header {
+            height: var(--header-height);
+            background: var(--bg-header);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 90;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        /* زر الرجوع */
+        .back-button {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0.75rem 1.5rem;
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            color: var(--text-primary);
+            border-radius: var(--radius-lg);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .back-button:hover {
+            background: var(--primary-50);
+            border-color: var(--primary-300);
+            transform: translateX(-5px);
+        }
+
+        .back-button i {
+            color: var(--primary-500);
+        }
+
+        /* الصفحات */
+        .page {
+            padding: 2rem;
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* البطاقات */
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--radius-xl);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-primary);
+            border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-5px);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .card-title i {
+            color: var(--primary-500);
+            font-size: 1.75rem;
+        }
+
+        /* الأزرار - تصميم ملصق احترافي */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: var(--radius-lg);
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            outline: none;
+            user-select: none;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-3px);
+        }
+
+        .btn-secondary {
+            background: var(--gradient-blue);
+            color: white;
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-warning {
+            background: var(--warning);
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-lg {
+            padding: 1.25rem 2.5rem;
+            font-size: 1.125rem;
+        }
+
+        .btn-xl {
+            padding: 1.5rem 3rem;
+            font-size: 1.25rem;
+            border-radius: var(--radius-xl);
+        }
+
+        .btn-icon {
+            width: 48px;
+            height: 48px;
+            padding: 0;
+            border-radius: 50%;
+        }
+
+        /* مجموعات الأزرار */
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        /* شبكة الإحصائيات */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: var(--radius-xl);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-primary);
+        }
+
+        .stat-icon {
+            width: 64px;
+            height: 64px;
+            background: var(--gradient-primary);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            color: white;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1;
+            margin: 1rem 0;
+        }
+
+        /* مولد البرومبتات */
+        .generator-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 1200px) {
+            .generator-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* مدخلات النصوص */
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 1.1rem;
+        }
+
+        .form-label i {
+            margin-left: 8px;
+            color: var(--primary-500);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            font-size: 1rem;
+            color: var(--text-primary);
+            transition: var(--transition);
+            font-family: 'Monaco', 'Courier New', monospace;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-500);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+        }
+
+        textarea.form-control {
+            min-height: 200px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        /* محرر الأكواد */
+        .code-editor {
+            background: #1e293b;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            border: 2px solid #334155;
+        }
+
+        .editor-header {
+            background: #0f172a;
+            padding: 0.75rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #334155;
+        }
+
+        .editor-title {
+            color: #94a3b8;
+            font-size: 0.875rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .editor-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .editor-content {
+            min-height: 300px;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        pre[class*="language-"] {
+            margin: 0;
+            padding: 1.5rem !important;
+            background: transparent !important;
+        }
+
+        /* التحديدات */
+        .select-wrapper {
+            position: relative;
+        }
+
+        .select-wrapper::after {
+            content: '\f078';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 1.25rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary-500);
+            pointer-events: none;
+        }
+
+        select.form-control {
+            appearance: none;
+            padding-left: 3rem;
+        }
+
+        /* التاجات */
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin: 1rem 0;
+        }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 0.75rem 1.25rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+            user-select: none;
+        }
+
+        .tag:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .tag.active {
+            background: var(--primary-500);
+            color: white;
+            border-color: var(--primary-500);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* منطقة البرومبتات */
+        .prompt-area {
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-xl);
+            padding: 2rem;
+            min-height: 400px;
+            font-family: 'Monaco', 'Courier New', monospace;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            line-height: 1.8;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .prompt-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        /* صفحة الإعدادات */
+        .settings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .settings-section {
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .settings-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* محددات السمة */
+        .theme-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .theme-option {
+            background: var(--bg-card);
+            border: 3px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            position: relative;
+        }
+
+        .theme-option:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .theme-option.active {
+            border-color: var(--primary-500);
+            box-shadow: var(--shadow-md);
+        }
+
+        .theme-option.active::after {
+            content: '✓';
+            position: absolute;
+            top: -12px;
+            left: -12px;
+            width: 32px;
+            height: 32px;
+            background: var(--primary-500);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .theme-preview {
+            width: 80px;
+            height: 80px;
+            border-radius: var(--radius);
+            margin: 0 auto 1rem;
+            overflow: hidden;
+            border: 2px solid var(--border-color);
+            position: relative;
+        }
+
+        .theme-preview::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 30%;
+            height: 100%;
+            background: var(--primary-500);
+        }
+
+        .theme-preview::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 30%;
+            width: 70%;
+            height: 100%;
+            background: var(--bg-card);
+        }
+
+        .theme-light .theme-preview::after {
+            background: #ffffff;
+        }
+
+        .theme-dark .theme-preview::after {
+            background: #1e293b;
+        }
+
+        .theme-blue .theme-preview::after {
+            background: #eff6ff;
+        }
+
+        .theme-purple .theme-preview::after {
+            background: #faf5ff;
+        }
+
+        /* صفحة استعراض الأكواد */
+        .code-browser {
+            background: var(--bg-card);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .code-tabs {
+            display: flex;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            overflow-x: auto;
+        }
+
+        .code-tab {
+            padding: 1rem 1.5rem;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+            position: relative;
+        }
+
+        .code-tab:hover {
+            color: var(--text-primary);
+            background: var(--bg-card);
+        }
+
+        .code-tab.active {
+            color: var(--primary-500);
+            background: var(--bg-card);
+        }
+
+        .code-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            left: 0;
+            height: 3px;
+            background: var(--primary-500);
+        }
+
+        .code-content {
+            padding: 2rem;
+        }
+
+        /* صفحة البرومبتات الجاهزة */
+        .prompts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .prompt-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-xl);
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .prompt-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .prompt-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-primary);
+        }
+
+        .prompt-meta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .prompt-badge {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        /* مؤشرات التحميل */
+        .spinner {
+            width: 24px;
+            height: 24px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* الإشعارات */
+        .notification {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            background: var(--gradient-primary);
+            color: white;
+            padding: 1.25rem 2rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-xl);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transform: translateX(-150%);
+            transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification-icon {
+            font-size: 1.5rem;
+        }
+
+        /* التكيف مع الشاشات الصغيرة */
+        @media (max-width: 1024px) {
+            .sidebar {
+                transform: translateX(100%);
+            }
+            
+            .sidebar.active {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-right: 0;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid,
+            .generator-container,
+            .prompts-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .card {
+                padding: 1.5rem;
+            }
+            
+            .main-header {
+                padding: 0 1rem;
+            }
+            
+            .page {
+                padding: 1rem;
+            }
+            
+            .btn-xl {
+                padding: 1.25rem 2rem;
+                font-size: 1.125rem;
+            }
+        }
+
+        /* تبديل القائمة للشاشات الصغيرة */
+        .menu-toggle {
+            display: none;
+            background: var(--gradient-primary);
+            border: none;
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-lg);
+            color: white;
+            font-size: 1.25rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .menu-toggle:hover {
+            transform: scale(1.05);
+        }
+
+        /* تأثيرات إضافية */
+        .glow {
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+            }
+            to {
+                box-shadow: 0 0 30px rgba(59, 130, 246, 0.8), 0 0 40px rgba(59, 130, 246, 0.3);
+            }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* شارات المستوى */
+        .level-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .level-beginner {
+            background: linear-gradient(135deg, #10b981, #34d399);
+            color: white;
+        }
+
+        .level-intermediate {
+            background: linear-gradient(135deg, #f59e0b, #fbbf24);
+            color: white;
+        }
+
+        .level-advanced {
+            background: linear-gradient(135deg, #ef4444, #f87171);
+            color: white;
+        }
+
+        .level-expert {
+            background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+            color: white;
+        }
+
+        /* لغة البرمجة */
+        .language-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .language-option {
+            padding: 1.5rem;
+            background: var(--bg-card);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .language-option:hover {
+            border-color: var(--primary-500);
+            transform: translateY(-3px);
+        }
+
+        .language-option.active {
+            border-color: var(--primary-500);
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        .language-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .language-php .language-icon { color: #777BB4; }
+        .language-python .language-icon { color: #3776AB; }
+        .language-javascript .language-icon { color: #F7DF1E; }
+        .language-java .language-icon { color: #007396; }
+        .language-csharp .language-icon { color: #239120; }
+        .language-go .language-icon { color: #00ADD8; }
+        
+        /* أزرار التواصل */
+        .contact-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .telegram-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 1rem 1.5rem;
+            background: linear-gradient(135deg, #0088cc, #1da1f2);
+            color: white;
+            text-decoration: none;
+            border-radius: var(--radius-lg);
+            transition: var(--transition);
+            font-weight: 600;
+        }
+        
+        .telegram-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .telegram-btn i {
+            font-size: 1.5rem;
+        }
+        
+        .channel-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 1rem 1.5rem;
+            background: linear-gradient(135deg, #333333, #555555);
+            color: white;
+            text-decoration: none;
+            border-radius: var(--radius-lg);
+            transition: var(--transition);
+            font-weight: 600;
+        }
+        
+        .channel-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .channel-btn i {
+            font-size: 1.5rem;
+        }
+    </style>
+</head>
+<body class="theme-light">
+    <div class="app-container">
+        <!-- الشريط الجانبي -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-shield-halved"></i>
+                    </div>
+                    <div class="logo-text">AhmedPro</div>
+                </div>
+                <p style="color: rgba(255, 255, 255, 0.7); font-size: 0.875rem;">
+                    مولد برومبتات الأمن السيبراني الاحترافي
+                </p>
+            </div>
+
+            <nav class="nav-menu">
+                <div class="nav-item">
+                    <a href="#" class="nav-link active" data-page="dashboard">
+                        <i class="nav-icon fas fa-home"></i>
+                        <span>الرئيسية</span>
+                    </a>
+                </div>
+                
+                <div class="nav-item">
+                    <a href="#" class="nav-link" data-page="generator">
+                        <i class="nav-icon fas fa-bolt"></i>
+                        <span>مولد البرومبتات</span>
+                        <span class="nav-badge">AI</span>
+                    </a>
+                </div>
+                
+                <div class="nav-item">
+                    <a href="#" class="nav-link" data-page="code-browser">
+                        <i class="nav-icon fas fa-code"></i>
+                        <span>مستعرض الأكواد</span>
+                    </a>
+                </div>
+                
+                <div class="nav-item">
+                    <a href="#" class="nav-link" data-page="prompts-library">
+                        <i class="nav-icon fas fa-book"></i>
+                        <span>البرومبتات الجاهزة</span>
+                        <span class="nav-badge">20000+</span>
+                    </a>
+                </div>
+                
+                <div class="nav-item">
+                    <a href="#" class="nav-link" data-page="settings">
+                        <i class="nav-icon fas fa-sliders-h"></i>
+                        <span>الإعدادات</span>
+                    </a>
+                </div>
+                
+                <div class="nav-item">
+                    <a href="#" class="nav-link" data-page="about-developer">
+                        <i class="nav-icon fas fa-user-secret"></i>
+                        <span>معلومات المطور</span>
+                    </a>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- المحتوى الرئيسي -->
+        <main class="main-content">
+            <!-- الهيدر -->
+            <header class="main-header">
+                <div>
+                    <h1 style="font-size: 1.5rem; font-weight: 700;" id="pageTitle">
+                        <i class="fas fa-home"></i> لوحة التحكم
+                    </h1>
+                </div>
+                
+                <div class="header-actions">
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <button class="btn btn-primary" onclick="showNotification('تحديث جديد متاح!', 'info')">
+                        <i class="fas fa-sync-alt"></i>
+                        تحديث
+                    </button>
+                </div>
+            </header>
+
+            <!-- الصفحات -->
+            
+            <!-- الصفحة 1: الرئيسية -->
+            <div class="page active" id="dashboard">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h3>برومبتات جاهزة</h3>
+                        <div class="stat-number">20,000+</div>
+                        <p>برومبت احترافي جاهز للاستخدام</p>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>أنواع الاختبارات</h3>
+                        <div class="stat-number">50+</div>
+                        <p>نوع اختبار مختلف متاح</p>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3>ذكاء اصطناعي</h3>
+                        <div class="stat-number">AI</div>
+                        <p>مدعوم بتقنيات الذكاء الاصطناعي</p>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h3>سرعة الأداء</h3>
+                        <div class="stat-number">0.5s</div>
+                        <p>أقل من نصف ثانية لتوليد البرومبت</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">
+                            <i class="fas fa-rocket"></i>
+                            ابدأ رحلتك الآن
+                        </h2>
+                    </div>
+                    <p style="margin-bottom: 2rem; font-size: 1.125rem; line-height: 1.8;">
+                        مرحباً بك في <strong>AhmedPro</strong> - المنصة الأكثر تقدماً لتوليد برومبتات الأمن السيبراني. 
+                        استفد من قاعدة بياناتنا الضخمة التي تحتوي على أكثر من 20,000 برومبت احترافي، 
+                        وأنشئ برومبتات مخصصة بلغات برمجة متعددة.
+                    </p>
+                    
+                    <div class="btn-group">
+                        <button class="btn btn-primary btn-xl pulse" onclick="switchPage('generator')">
+                            <i class="fas fa-magic"></i>
+                            ابدأ بتوليد برومبت
+                        </button>
+                        <button class="btn btn-secondary btn-xl" onclick="switchPage('prompts-library')">
+                            <i class="fas fa-book-open"></i>
+                            استعرض المكتبة
+                        </button>
+                        <button class="btn btn-success btn-xl" onclick="switchPage('code-browser')">
+                            <i class="fas fa-laptop-code"></i>
+                            مستعرض الأكواد
+                        </button>
+                        <button class="btn btn-warning btn-xl" onclick="switchPage('about-developer')">
+                            <i class="fas fa-user-secret"></i>
+                            معلومات المطور
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الصفحة 2: مولد البرومبتات -->
+            <div class="page" id="generator">
+                <!-- زر الرجوع -->
+                <button class="back-button" onclick="switchPage('dashboard')">
+                    <i class="fas fa-arrow-right"></i>
+                    الرجوع إلى الرئيسية
+                </button>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">
+                            <i class="fas fa-bolt"></i>
+                            مولد البرومبتات الذكي
+                        </h2>
+                        <span class="level-badge level-expert">
+                            <i class="fas fa-crown"></i>
+                            الإصدار الاحترافي
+                        </span>
+                    </div>
+
+                    <div class="generator-container">
+                        <!-- العمود الأيسر: المدخلات الأساسية -->
+                        <div>
+                            <!-- اختيار لغة البرمجة -->
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <i class="fas fa-code"></i>
+                                    اختر لغة البرمجة
+                                </label>
+                                <div class="language-selector">
+                                    <div class="language-option language-php active" onclick="selectLanguage('php')">
+                                        <i class="language-icon fab fa-php"></i>
+                                        <div>PHP</div>
+                                    </div>
+                                    <div class="language-option language-python" onclick="selectLanguage('python')">
+                                        <i class="language-icon fab fa-python"></i>
+                                        <div>Python</div>
+                                    </div>
+                                    <div class="language-option language-javascript" onclick="selectLanguage('javascript')">
+                                        <i class="language-icon fab fa-js"></i>
+                                        <div>JavaScript</div>
+                                    </div>
+                                    <div class="language-option language-java" onclick="selectLanguage('java')">
+                                        <i class="language-icon fab fa-java"></i>
+                                        <div>Java</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- نوع الاختبار -->
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <i class="fas fa-bullseye"></i>
+                                    نوع الاختبار
+                                </label>
+                                <div class="select-wrapper">
+                                    <select class="form-control" id="testType">
+                                        <option value="web">اختبار تطبيقات الويب</option>
+                                        <option value="network">اختبار الشبكات</option>
+                                        <option value="mobile">اختبار التطبيقات المحمولة</option>
+                                        <option value="api">اختبار واجهات API</option>
+                                        <option value="cloud">اختبار السحابة</option>
+                                        <option value="iot">اختبار أجهزة IoT</option>
+                                        <option value="social">الهندسة الاجتماعية</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- مستوى الصعوبة -->
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <i class="fas fa-chart-line"></i>
+                                    مستوى الصعوبة
+                                </label>
+                                <div class="tags-container">
+                                    <div class="tag" data-level="beginner" onclick="selectLevel('beginner')">
+                                        <i class="fas fa-seedling"></i>
+                                        مبتدئ
+                                    </div>
+                                    <div class="tag active" data-level="intermediate" onclick="selectLevel('intermediate')">
+                                        <i class="fas fa-chart-bar"></i>
+                                        متوسط
+                                    </div>
+                                    <div class="tag" data-level="advanced" onclick="selectLevel('advanced')">
+                                        <i class="fas fa-rocket"></i>
+                                        متقدم
+                                    </div>
+                                    <div class="tag" data-level="expert" onclick="selectLevel('expert')">
+                                        <i class="fas fa-crown"></i>
+                                        خبير
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- أنواع الثغرات -->
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <i class="fas fa-bug"></i>
+                                    أنواع الثغرات المستهدفة
+                                </label>
+                                <div class="tags-container" id="vulnerabilityTags">
+                                    <!-- سيتم ملؤها ديناميكياً -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- العمود الأيمن: المدخلات المتقدمة -->
+                        <div>
+                            <!-- محرر الأكواد -->
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <i class="fas fa-laptop-code"></i>
+                                    أدخل الكود المراد تحليله
+                                </label>
+                                <div class="code-editor">
+                                    <div class="editor-header">
+                                        <div class="editor-title">
+                                            <i class="fas fa-file-code"></i>
+                                            <span id="editorLanguage">PHP</span>
+                                        </div>
+                                        <div class="editor-actions">
+                                            <button class="btn btn-icon btn-sm btn-primary" onclick="formatCode()">
+                                                <i class="fas fa-align-left"></i>
+                                            </button>
+                                            <button class="btn btn-icon btn-sm btn-success" onclick="clearCode()">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="editor-content">
+                                        <textarea id="codeInput" class="form-control" style="height: 300px; font-family: 'Monaco', 'Courier New', monospace;" placeholder="// أدخل الكود هنا...
+// مثال: 
+// function login($username, $password) {
+//   $query = \"SELECT * FROM users WHERE username='$username' AND password='$password'\";
+//   return mysqli_query($conn, $query);
+// }"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- الوصف الإضافي -->
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <i class="fas fa-comment-dots"></i>
+                                    وصف إضافي (اختياري)
+                                </label>
+                                <textarea class="form-control" id="description" placeholder="أضف أي تفاصيل إضافية تريد تضمينها في البرومنت..."></textarea>
+                            </div>
+
+                            <!-- زر التوليد -->
+                            <button class="btn btn-primary btn-xl btn-block glow" onclick="generatePrompt()">
+                                <i class="fas fa-bolt"></i>
+                                توليد برومبت احترافي
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- منطقة النتائج -->
+                <div class="card" id="resultCard" style="display: none;">
+                    <div class="card-header">
+                        <h2 class="card-title">
+                            <i class="fas fa-file-code"></i>
+                            البرومبت المُنشأ
+                        </h2>
+                        <div class="btn-group">
+                            <button class="btn btn-success" onclick="copyPrompt()">
+                                <i class="fas fa-copy"></i>
+                                نسخ
+                            </button>
+                            <button class="btn btn-primary" onclick="savePrompt()">
+                                <i class="fas fa-save"></i>
+                                حفظ
+                            </button>
+                            <button class="btn btn-warning" onclick="downloadPrompt()">
+                                <i class="fas fa-download"></i>
+                                تحميل
+                            </button>
+                            <button class="btn btn-secondary" onclick="sharePrompt()">
+                                <i class="fas fa-share"></i>
+                                مشاركة
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="prompt-area" id="generatedPrompt"></div>
+                    
+                    <div class="ethical-notice" style="margin-top: 1.5rem; padding: 1.5rem; background: rgba(239, 68, 68, 0.1); border-radius: var(--radius-lg); border-right: 4px solid var(--danger);">
+                        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 0.5rem;">
+                            <i class="fas fa-exclamation-triangle" style="color: var(--danger); font-size: 1.25rem;"></i>
+                            <h3 style="color: var(--danger); font-weight: 600;">تنويه أخلاقي مهم</h3>
+                        </div>
+                        <p style="color: var(--text-secondary);">
+                            هذا البرومبت للأغراض التعليمية والبحثية فقط. يمنع استخدامه لأي أنظمة لا تملك إذناً صريحاً باختبارها. 
+                            الالتزام بالقوانين واللوائح المحلية والدولية واجب أخلاقي وقانوني.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الصفحة 3: مستعرض الأكواد -->
+            <div class="page" id="code-browser">
+                <!-- زر الرجوع -->
+                <button class="back-button" onclick="switchPage('dashboard')">
+                    <i class="fas fa-arrow-right"></i>
+                    الرجوع إلى الرئيسية
+                </button>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">
+                            <i class="fas fa-laptop-code"></i>
+                            مستعرض الأكواد وتحليل الثغرات
+                        </h2>
+                    </div>
+
+                    <div class="code-browser">
+                        <div class="code-tabs" id="codeTabs">
+                            <!-- سيتم ملؤها ديناميكياً -->
+                        </div>
+                        
+                        <div class="code-content">
+                            <div id="codeDisplay">
+                                <!-- عرض الأكواد هنا -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="btn-group" style="justify-content: center; margin-top: 2rem;">
+                        <button class="btn btn-primary" onclick="analyzeCode()">
+                            <i class="fas fa-search"></i>
+                            تحليل الكود لاكتشاف الثغرات
+                        </button>
+                        <button class="btn btn-success" onclick="generateFromCode()">
+                            <i class="fas fa-magic"></i>
+                            توليد برومنت من الكود
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الصفحة 4: البرومبتات الجاهزة -->
+            <div class="page" id="prompts-library">
+                <!-- زر الرجوع -->
+                <button class="back-button" onclick="switchPage('dashboard')">
+                    <i class="fas fa-arrow-right"></i>
+                    الرجوع إلى الرئيسية
+                </button>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">
+                            <i class="fas fa-book"></i>
+                            مكتبة البرومبتات الجاهزة
+                        </h2>
+                        <div class="btn-group">
+                            <button class="btn btn-primary" onclick="filterPrompts()">
+                                <i class="fas fa-filter"></i>
+                                تصفية
+                            </button>
+                            <button class="btn btn-secondary" onclick="searchPrompts()">
+                                <i class="fas fa-search"></i>
+                                بحث
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="prompts-grid" id="promptsGrid">
+                        <!-- سيتم ملؤها ديناميكياً -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- الصفحة 5: الإعدادات -->
+            <div class="page" id="settings">
+                <!-- زر الرجوع -->
+                <button class="back-button" onclick="switchPage('dashboard')">
+                    <i class="fas fa-arrow-right"></i>
+                    الرجوع إلى الرئيسية
+                </button>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">
+                            <i class="fas fa-sliders-h"></i>
+                            إعدادات النظام
+                        </h2>
+                    </div>
+
+                    <div class="settings-grid">
+                        <!-- المظهر -->
+                        <div class="settings-section">
+                            <h3 class="settings-title">
+                                <i class="fas fa-palette"></i>
+                                المظهر
+                            </h3>
+                            
+                            <div class="form-group">
+                                <label class="form-label">السمة</label>
+                                <div class="theme-selector">
+                                    <div class="theme-option theme-light active" onclick="changeTheme('light')">
+                                        <div class="theme-preview theme-light"></div>
+                                        <p>فاتح</p>
+                                    </div>
+                                    <div class="theme-option theme-dark" onclick="changeTheme('dark')">
+                                        <div class="theme-preview theme-dark"></div>
+                                        <p>مظلم</p>
+                                    </div>
+                                    <div class="theme-option theme-blue" onclick="changeTheme('blue')">
+                                        <div class="theme-preview theme-blue"></div>
+                                        <p>أزرق</p>
+                                    </div>
+                                    <div class="theme-option theme-purple" onclick="changeTheme('purple')">
+                                        <div class="theme-preview theme-purple"></div>
+                                        <p>أرجواني</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- إعدادات اللغة -->
+                        <div class="settings-section">
+                            <h3 class="settings-title">
+                                <i class="fas fa-language"></i>
+                                اللغة
+                            </h3>
+                            
+                            <div class="form-group">
+                                <label class="form-label">اللغة الافتراضية</label>
+                                <div class="select-wrapper">
+                                    <select class="form-control" id="defaultLanguage">
+                                        <option value="ar">العربية</option>
+                                        <option value="en">الإنجليزية</option>
+                                        <option value="both">ثنائي اللغة</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- الإعدادات المتقدمة -->
+                        <div class="settings-section">
+                            <h3 class="settings-title">
+                                <i class="fas fa-cogs"></i>
+                                إعدادات متقدمة
+                            </h3>
+                            
+                            <div class="form-group">
+                                <label class="form-label">خيارات الحفظ</label>
+                                <div style="display: flex; flex-direction: column; gap: 1rem;">
+                                    <label style="display: flex; align-items: center; gap: 0.75rem; cursor: pointer;">
+                                        <input type="checkbox" id="autoSave" checked style="width: 20px; height: 20px;">
+                                        <span>الحفظ التلقائي</span>
+                                    </label>
+                                    <label style="display: flex; align-items: center; gap: 0.75rem; cursor: pointer;">
+                                        <input type="checkbox" id="backup" checked style="width: 20px; height: 20px;">
+                                        <span>إنشاء نسخ احتياطية</span>
+                                    </label>
+                                    <label style="display: flex; align-items: center; gap: 0.75rem; cursor: pointer;">
+                                        <input type="checkbox" id="notifications" checked style="width: 20px; height: 20px;">
+                                        <span>الإشعارات</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="btn-group" style="justify-content: center; margin-top: 2rem;">
+                        <button class="btn btn-primary btn-lg" onclick="saveSettings()">
+                            <i class="fas fa-save"></i>
+                            حفظ الإعدادات
+                        </button>
+                        <button class="btn btn-secondary btn-lg" onclick="resetSettings()">
+                            <i class="fas fa-undo"></i>
+                            إعادة التعيين
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الصفحة 6: معلومات المطور -->
+            <div class="page" id="about-developer">
+                <!-- زر الرجوع -->
+                <button class="back-button" onclick="switchPage('dashboard')">
+                    <i class="fas fa-arrow-right"></i>
+                    الرجوع إلى الرئيسية
+                </button>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">
+                            <i class="fas fa-user-secret"></i>
+                            معلومات المطور
+                        </h2>
+                        <span class="level-badge level-expert">
+                            <i class="fas fa-star"></i>
+                            مؤسس AhmedPRO
+                        </span>
+                    </div>
+
+                    <div style="text-align: center; margin-bottom: 3rem;">
+                        <div style="width: 180px; height: 180px; background: var(--gradient-primary); border-radius: 50%; margin: 0 auto 2rem; display: flex; align-items: center; justify-content: center; font-size: 4.5rem; color: white; box-shadow: var(--shadow-xl); border: 5px solid var(--primary-300);">
+                            <i class="fas fa-user-secret"></i>
+                        </div>
+                        <h2 style="font-size: 2.8rem; margin-bottom: 1rem; background: var(--gradient-primary); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 800;">
+                            
+                            آحمد (AhmedAlHamoud)
+                        </h2>
+                        <p style="font-size: 1.35rem; color: var(--text-secondary); margin-bottom: 1.5rem; font-weight: 500;">
+                            <i class="fas fa-shield-alt" style="color: var(--primary-500);"></i> خبير الأمن السيبراني | مطور برمجيات
+                        </p>
+                        <div class="btn-group" style="justify-content: center; margin-bottom: 2rem;">
+                            <span class="level-badge level-expert" style="font-size: 1rem;">
+                                <i class="fas fa-shield-alt"></i>
+                                أمن المعلومات
+                            </span>
+                            <span class="level-badge level-advanced" style="font-size: 1rem;">
+                                <i class="fas fa-code"></i>
+                                تطوير البرمجيات
+                            </span>
+                            <span class="level-badge level-intermediate" style="font-size: 1rem;">
+                                <i class="fas fa-network-wired"></i>
+                                شبكات الحاسوب
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- قسم المعلومات الشخصية -->
+                    <div style="background: linear-gradient(135deg, var(--primary-50), var(--primary-100)); padding: 2rem; border-radius: var(--radius-xl); margin-bottom: 2rem; border-right: 5px solid var(--primary-500);">
+                        <h3 style="margin-bottom: 1.5rem; display: flex; align-items: center; gap: 12px; color: var(--primary-700);">
+                            <i class="fas fa-id-card"></i>
+                            المعلومات الشخصية
+                        </h3>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+                            <div style="background: white; padding: 1.5rem; border-radius: var(--radius-lg); box-shadow: var(--shadow);">
+                                <i class="fas fa-user" style="color: var(--primary-500); font-size: 1.5rem; margin-bottom: 1rem; display: block;"></i>
+                                <h4 style="margin-bottom: 0.5rem; color: var(--text-primary);">الاسم</h4>
+                                <p style="color: var(--text-secondary); font-weight: 600;">آحمد (Ahmed)</p>
+                            </div>
+                            
+                            <div style="background: white; padding: 1.5rem; border-radius: var(--radius-lg); box-shadow: var(--shadow);">
+                                <i class="fas fa-briefcase" style="color: var(--success); font-size: 1.5rem; margin-bottom: 1rem; display: block;"></i>
+                                <h4 style="margin-bottom: 0.5rem; color: var(--text-primary);">التخصص</h4>
+                                <p style="color: var(--text-secondary); font-weight: 600;">الأمن السيبراني وتطوير البرمجيات</p>
+                            </div>
+                            
+                            <div style="background: white; padding: 1.5rem; border-radius: var(--radius-lg); box-shadow: var(--shadow);">
+                                <i class="fas fa-globe" style="color: var(--warning); font-size: 1.5rem; margin-bottom: 1rem; display: block;"></i>
+                                <h4 style="margin-bottom: 0.5rem; color: var(--text-primary);">الموقع</h4>
+                                <p style="color: var(--text-secondary); font-weight: 600;">مطور ومؤسس AhmedPro</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-bottom: 3rem;">
+                        <div style="background: var(--bg-secondary); padding: 2rem; border-radius: var(--radius-xl); border: 2px solid var(--primary-200);">
+                            <h3 style="margin-bottom: 1.5rem; display: flex; align-items: center; gap: 12px; color: var(--primary-600);">
+                                <i class="fas fa-graduation-cap"></i>
+                                التعليم والخبرة
+                            </h3>
+                            <ul style="list-style: none; line-height: 2.2;">
+                                <li><i class="fas fa-check-circle" style="color: var(--success); margin-left: 10px;"></i> بكالوريوس علوم الحاسوب وتكنولوجيا المعلومات</li>
+                                <li><i class="fas fa-check-circle" style="color: var(--success); margin-left: 10px;"></i> شهادات متقدمة في الأمن السيبراني (CEH, Security+)</li>
+                                <li><i class="fas fa-check-circle" style="color: var(--success); margin-left: 10px;"></i> 8+ سنوات خبرة في مجال الأمن السيبراني</li>
+                                <li><i class="fas fa-check-circle" style="color: var(--success); margin-left: 10px;"></i> مدرب معتمد في الأمن السيبراني واختبار الاختراق</li>
+                                <li><i class="fas fa-check-circle" style="color: var(--success); margin-left: 10px;"></i> خبرة في تطوير أنظمة أمنية للشركات الكبرى</li>
+                            </ul>
+                        </div>
+
+                        <div style="background: var(--bg-secondary); padding: 2rem; border-radius: var(--radius-xl); border: 2px solid var(--primary-200);">
+                            <h3 style="margin-bottom: 1.5rem; display: flex; align-items: center; gap: 12px; color: var(--primary-600);">
+                                <i class="fas fa-laptop-code"></i>
+                                المهارات التقنية
+                            </h3>
+                            <ul style="list-style: none; line-height: 2.2;">
+                                <li><i class="fab fa-php" style="color: #777BB4; margin-left: 10px;"></i> <strong>PHP:</strong> تطوير تطبيقات ويب آمنة</li>
+                                <li><i class="fab fa-python" style="color: #3776AB; margin-left: 10px;"></i> <strong>Python:</strong> أدوات أمنية واختبار اختراق</li>
+                                <li><i class="fab fa-js" style="color: #F7DF1E; margin-left: 10px;"></i> <strong>JavaScript:</strong> تطوير واجهات تفاعلية آمنة</li>
+                                <li><i class="fas fa-database" style="color: var(--primary-500); margin-left: 10px;"></i> <strong>قواعد البيانات:</strong> MySQL, PostgreSQL, MongoDB</li>
+                                <li><i class="fas fa-server" style="color: var(--warning); margin-left: 10px;"></i> <strong>الخوادم:</strong> Linux, Apache, Nginx, Docker</li>
+                            </ul>
+                        </div>
+
+                        <div style="background: var(--bg-secondary); padding: 2rem; border-radius: var(--radius-xl); border: 2px solid var(--primary-200);">
+                            <h3 style="margin-bottom: 1.5rem; display: flex; align-items: center; gap: 12px; color: var(--primary-600);">
+                                <i class="fas fa-tools"></i>
+                                الأدوات والتقنيات
+                            </h3>
+                            <ul style="list-style: none; line-height: 2.2;">
+                                <li><i class="fas fa-shield-alt" style="color: var(--primary-500); margin-left: 10px;"></i> <strong>أدوات الأمن:</strong> Burp Suite, Metasploit, Nmap</li>
+                                <li><i class="fas fa-network-wired" style="color: var(--primary-500); margin-left: 10px;"></i> <strong>تحليل الشبكات:</strong> Wireshark, TCPDump</li>
+                                <li><i class="fab fa-docker" style="color: #2496ED; margin-left: 10px;"></i> <strong>الحاويات:</strong> Docker, Kubernetes</li>
+                                <li><i class="fab fa-git" style="color: #F05032; margin-left: 10px;"></i> <strong>التحكم بالإصدارات:</strong> Git, GitHub, GitLab</li>
+                                <li><i class="fas fa-cloud" style="color: var(--info); margin-left: 10px;"></i> <strong>السحابة:</strong> AWS, Azure, Google Cloud</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- قسم التواصل -->
+                    <div style="background: var(--gradient-dark); padding: 2.5rem; border-radius: var(--radius-xl); margin-bottom: 2rem; position: relative; overflow: hidden;">
+                        <div style="position: absolute; top: -50px; left: -50px; width: 200px; height: 200px; background: rgba(255, 255, 255, 0.1); border-radius: 50%;"></div>
+                        <div style="position: absolute; bottom: -80px; right: -80px; width: 250px; height: 250px; background: rgba(255, 255, 255, 0.05); border-radius: 50%;"></div>
+                        
+                        <h3 style="color: white; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 12px; position: relative; z-index: 1;">
+                            <i class="fas fa-comments" style="color: var(--primary-300);"></i>
+                            قنوات التواصل والتابع
+                        </h3>
+                        <p style="color: rgba(255, 255, 255, 0.8); margin-bottom: 2rem; line-height: 1.8; position: relative; z-index: 1;">
+                            يمكنك التواصل معي ومتابعة آخر التحديثات والمشاريع من خلال القنوات التالية:
+                        </p>
+                        <div class="contact-buttons">
+                            <a href="https://t.me/Ahmed5AlHamoud" target="_blank" class="telegram-btn" style="position: relative; z-index: 1;">
+                                <i class="fab fa-telegram"></i>
+                                <div>
+                                    <div style="font-weight: 700; font-size: 1.1rem;">التليجرام الشخصي</div>
+                                    <div style="font-size: 0.9rem; opacity: 0.9;">@a_a_v_5</div>
+                                </div>
+                            </a>
+                            
+                            <a href="https://t.me/AhmedAlHamoud" target="_blank" class="channel-btn" style="position: relative; z-index: 1; background: linear-gradient(135deg, #8B0000, #B22222);">
+                                <i class="fas fa-broadcast-tower"></i>
+                                <div>
+                                    <div style="font-weight: 700; font-size: 1.1rem;">القناة الرئيسية</div>
+                                    <div style="font-size: 0.9rem; opacity: 0.9;">@AhmedAlHamoud - محتوى أمني متقدم</div>
+                                </div>
+                            </a>
+                            
+                            <a href="https://t.me/AhmedAlHamoud" target="_blank" class="channel-btn" style="position: relative; z-index: 1; background: linear-gradient(135deg, #2E8B57, #3CB371);">
+                                <i class="fas fa-broadcast-tower"></i>
+                                <div>
+                                    <div style="font-weight: 700; font-size: 1.1rem;">القناة الثانية</div>
+                                    <div style="font-size: 0.9rem; opacity: 0.9;">@Ahmed5AlHamoud- تطوير وبرمجة</div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- المشاريع والإنجازات -->
+                    <div style="background: var(--bg-secondary); padding: 2rem; border-radius: var(--radius-xl);">
+                        <h3 style="margin-bottom: 1.5rem; display: flex; align-items: center; gap: 12px; color: var(--primary-600);">
+                            <i class="fas fa-trophy"></i>
+                            المشاريع والإنجازات
+                        </h3>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+                            <div style="background: white; padding: 1.5rem; border-radius: var(--radius-lg); border: 2px solid var(--primary-200); box-shadow: var(--shadow); transition: var(--transition);">
+                                <div style="width: 60px; height: 60px; background: var(--gradient-primary); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem;">
+                                    <i class="fas fa-shield-alt" style="color: white; font-size: 1.5rem;"></i>
+                                </div>
+                                <h4 style="margin-bottom: 0.5rem; color: var(--text-primary);">AhmedPro</h4>
+                                <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6;">
+                                    منصة متقدمة لتوليد برومبتات الأمن السيبراني، تحتوي على أكثر من 20,000 برومبت احترافي.
+                                </p>
+                            </div>
+                            
+                            <div style="background: white; padding: 1.5rem; border-radius: var(--radius-lg); border: 2px solid var(--success); box-shadow: var(--shadow); transition: var(--transition);">
+                                <div style="width: 60px; height: 60px; background: linear-gradient(135deg, var(--success), #34d399); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem;">
+                                    <i class="fas fa-lock" style="color: white; font-size: 1.5rem;"></i>
+                                </div>
+                                <h4 style="margin-bottom: 0.5rem; color: var(--text-primary);">أنظمة حماية متقدمة</h4>
+                                <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6;">
+                                    تطوير أنظمة أمنية متقدمة لحماية البنية التحتية للشركات الكبرى.
+                                </p>
+                            </div>
+                            
+                            <div style="background: white; padding: 1.5rem; border-radius: var(--radius-lg); border: 2px solid var(--warning); box-shadow: var(--shadow); transition: var(--transition);">
+                                <div style="width: 60px; height: 60px; background: linear-gradient(135deg, var(--warning), #fbbf24); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem;">
+                                    <i class="fas fa-graduation-cap" style="color: white; font-size: 1.5rem;"></i>
+                                </div>
+                                <h4 style="margin-bottom: 0.5rem; color: var(--text-primary);">التدريب والإرشاد</h4>
+                                <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6;">
+                                    تدريب أكثر من 500 متخصص في الأمن السيبراني عبر دورات وورش عمل متقدمة.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- رسالة من المطور -->
+                    <div style="margin-top: 3rem; padding: 2rem; background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(99, 102, 241, 0.1)); border-radius: var(--radius-xl); border-right: 4px solid var(--primary-500);">
+                        <div style="display: flex; align-items: flex-start; gap: 1.5rem;">
+                            <div style="width: 60px; height: 60px; background: var(--primary-500); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                <i class="fas fa-quote-left" style="color: white; font-size: 1.5rem;"></i>
+                            </div>
+                            <div>
+                                <h4 style="margin-bottom: 1rem; color: var(--primary-700);">رسالة من المطور</h4>
+                                <p style="color: var(--text-secondary); line-height: 1.8; font-size: 1.05rem;">
+                                    "أؤمن بأن الأمن السيبراني ليس مجرد تقنية، بل هو ثقافة ومسؤولية. 
+                                    هدفي هو تمكين المطورين والمختصين من بناء أنظمة أكثر أماناً من خلال توفير الأدوات والمعرفة اللازمة. 
+                                    AhmedPro هو نتاج سنوات من الخبرة والبحث، وأتمنى أن يكون مفيداً لجميع المهتمين بمجال الأمن السيبراني."
+                                </p>
+                                <p style="color: var(--primary-600); font-weight: 600; margin-top: 1rem;">
+                                    - آحمد (مطور AhmedPro)
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- الإشعارات -->
+    <div class="notification" id="notification">
+        <i class="notification-icon fas fa-check-circle" id="notificationIcon"></i>
+        <span id="notificationText"></span>
+    </div>
+
+    <!-- مكتبات JavaScript -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js"></script>
+
+    <script>
+        // البيانات والمتغيرات
+        let currentTheme = 'light';
+        let currentLevel = 'intermediate';
+        let currentLanguage = 'php';
+        let selectedTags = ['sqli', 'xss', 'csrf'];
+        let savedPrompts = [];
+        let promptHistory = [];
+        let currentPage = 'dashboard';
+
+        // أنواع الثغرات
+        const vulnerabilityTypes = [
+            { id: 'sqli', name: 'SQL Injection', icon: 'fas fa-database', color: '#ef4444' },
+            { id: 'xss', name: 'XSS', icon: 'fas fa-code', color: '#f59e0b' },
+            { id: 'csrf', name: 'CSRF', icon: 'fas fa-exchange-alt', color: '#10b981' },
+            { id: 'xxe', name: 'XXE', icon: 'fas fa-file-code', color: '#8b5cf6' },
+            { id: 'idor', name: 'IDOR', icon: 'fas fa-unlock-alt', color: '#ec4899' },
+            { id: 'rce', name: 'RCE', icon: 'fas fa-terminal', color: '#f97316' },
+            { id: 'lfi', name: 'File Inclusion', icon: 'fas fa-file', color: '#84cc16' },
+            { id: 'auth', name: 'Authentication', icon: 'fas fa-user-lock', color: '#0ea5e9' },
+            { id: 'crypto', name: 'Cryptography', icon: 'fas fa-key', color: '#8b5cf6' }
+        ];
+
+        // أمثلة أكواد بلغات مختلفة
+        const codeExamples = {
+            php: `<?php
+// ثغرة SQL Injection نموذجية
+function getUser($id) {
+    $conn = mysqli_connect("localhost", "root", "", "test");
+    $query = "SELECT * FROM users WHERE id = '$id'";
+    $result = mysqli_query($conn, $query);
+    return mysqli_fetch_assoc($result);
+}
+
+// ثغرة XSS
+echo "<div>مرحباً " . $_GET['name'] . "</div>";
+
+// مشاكل المصادقة
+if ($_SESSION['user'] == 'admin') {
+    // صلاحيات إدارية
+}
+
+// مشاكل في التعامل مع الملفات
+include($_GET['page'] . '.php');
+?>`,
+            
+            python: `# ثغرة Command Injection في Python
+import os
+import subprocess
+
+def ping_host(host):
+    # ثغرة خطيرة
+    os.system("ping -c 4 " + host)
+    
+    # طريقة أكثر أماناً
+    subprocess.run(["ping", "-c", "4", host])
+
+# مشاكل في التشفير
+import hashlib
+password = hashlib.md5(user_input.encode()).hexdigest()  # غير آمن
+
+# مشاكل في التعامل مع المدخلات
+eval(user_input)  # خطير جداً`,
+
+            javascript: `// ثغرة XSS في JavaScript
+const userInput = document.getElementById('userInput').value;
+document.getElementById('output').innerHTML = userInput;  // خطير
+
+// مشاكل في التعامل مع الـ localStorage
+localStorage.setItem('token', userToken);  // قد يكون غير آمن
+
+// مشاكل في الـ CORS
+fetch('https://api.example.com/data', {
+    mode: 'no-cors'  // قد يسبب مشاكل أمنية
+})
+
+// مشاكل في الـ JWT
+const token = jwt.sign({ user: username }, 'secret-key');  // مفتاح ضعيف`,
+
+            java: `// ثغرة SQL Injection في Java
+public User getUser(String id) {
+    String query = "SELECT * FROM users WHERE id = '" + id + "'";
+    Statement stmt = connection.createStatement();
+    ResultSet rs = stmt.executeQuery(query);
+    
+    // طريقة آمنة باستخدام PreparedStatement
+    String safeQuery = "SELECT * FROM users WHERE id = ?";
+    PreparedStatement pstmt = connection.prepareStatement(safeQuery);
+    pstmt.setString(1, id);
+    ResultSet safeRs = pstmt.executeQuery();
+}
+
+// مشاكل في التشفير
+Cipher cipher = Cipher.getInstance("DES");  // خوارزمية قديمة وغير آمنة`
+        };
+
+        // قوالب برومبتات جاهزة
+        const promptTemplates = [
+            {
+                id: 1,
+                title: "تحليل ثغرات SQL Injection متقدم",
+                description: "برومبت متخصص لاكتشاف وتصحيح ثغرات SQL Injection",
+                language: "php",
+                level: "advanced",
+                category: "web",
+                template: `# برومبت تحليل SQL Injection متقدم
+
+## المهمة:
+أنت خبير في أمن قواعد البيانات وقواعد SQL. قم بتحليل الكود التالي لاكتشاف ثغرات SQL Injection:
+
+## الكود المستهدف:
+{code}
+
+## المتطلبات:
+1. ابحث عن جميع نقاط الدخول المحتملة
+2. حدد نوع SQL Injection (Union-based, Error-based, Blind, etc.)
+3. اشرح آلية عمل كل ثغرة
+4. قدم أمثلة على بيانات الاختبار
+5. اقترح طرق التصحيح المناسبة
+6. قدم أفضل الممارسات للوقاية
+
+## الناتج المتوقع:
+- تقرير مفصل بالثغرات المكتشفة
+- مستوى خطورة كل ثغرة
+- كود مصحح ومحمي
+- توصيات أمنية`,
+
+                code: codeExamples.php
+            },
+            
+            {
+                id: 2,
+                title: "فحص ثغرات XSS في JavaScript",
+                description: "تحليل شامل لثغرات Cross-Site Scripting",
+                language: "javascript",
+                level: "intermediate",
+                category: "web",
+                template: `# تحليل ثغرات XSS في JavaScript
+
+## السياق:
+تحليل تطبيق ويب يستخدم JavaScript لاكتشاف ثغرات XSS
+
+## الكود:
+{code}
+
+## خطوات التحليل:
+1. تحديد نقاط إدخال المستخدم
+2. اختبار Reflected XSS
+3. اختبار Stored XSS  
+4. اختبار DOM-based XSS
+5. تقييم مستوى الخطورة
+6. اقتراح إصلاحات
+
+## الأدوات المقترحة:
+- Burp Suite
+- Browser DevTools
+- XSStrike
+- Manual testing`,
+
+                code: codeExamples.javascript
+            },
+            
+            {
+                id: 3,
+                title: "اختبار أمن تطبيقات Python",
+                description: "فحص شامل لتطبيقات Python لاكتشاف الثغرات",
+                language: "python",
+                level: "advanced",
+                category: "web",
+                template: `# اختبار أمن تطبيقات Python
+
+## المهمة:
+تحليل أمني شامل لتطبيق Python لاكتشاف الثغرات
+
+## الكود المراد تحليله:
+{code}
+
+## مجالات الاختبار:
+1. حقن الأوامر (Command Injection)
+2. مشاكل التشفير
+3. معالجة الملفات غير الآمنة
+4. إدارة الجلسات
+5. مصادقة المستخدمين
+
+## خطوات العمل:
+1. المراجعة اليدوية للكود
+2. استخدام أدوات SAST
+3. اختبار الديناميكي
+4. تقييم المخاطر
+5. كتابة تقرير مفصل`,
+
+                code: codeExamples.python
+            },
+            
+            {
+                id: 4,
+                title: "تحليل أمن تطبيقات Java",
+                description: "فحص تطبيقات Java للأمن",
+                language: "java",
+                level: "expert",
+                category: "enterprise",
+                template: `# تحليل أمن تطبيقات Java
+
+## الوصف:
+فحص أمني متقدم لتطبيقات Java Enterprise
+
+## الكود المستهدف:
+{code}
+
+## نقاط التركيز:
+1. SQL Injection في Java
+2. XSS و CSRF
+3. مشاكل التشفير
+4. إدارة الصلاحيات
+5. قضايا الأداء والأمن
+
+## منهجية العمل:
+1. تحليل ثابت للكود
+2. اختبار الديناميكي
+3. مراجعة الإعدادات
+4. تقييم البنية
+5. تقديم التوصيات`,
+
+                code: codeExamples.java
+            }
+        ];
+
+        // تهيئة التطبيق
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+        });
+
+        // وظيفة تهيئة التطبيق
+        function initializeApp() {
+            // تهيئة عناصر التحكم
+            initializeNavigation();
+            initializeVulnerabilityTags();
+            initializeCodeBrowser();
+            loadPromptsLibrary();
+            loadSettings();
+            
+            // تحديث العنوان
+            updatePageTitle('dashboard');
+            
+            // تهيئة زر القائمة للشاشات الصغيرة
+            document.getElementById('menuToggle').addEventListener('click', function() {
+                document.querySelector('.sidebar').classList.toggle('active');
+            });
+            
+            // تعيين نص الكود الافتراضي
+            document.getElementById('codeInput').value = codeExamples.php;
+            
+            // تهيئة إختيار اللغة
+            selectLanguage('php');
+            
+            // تهيئة الأكواد في المتصفح
+            loadCodeExamples();
+        }
+
+        // تهيئة التنقل بين الصفحات
+        function initializeNavigation() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // إزالة النشاط من جميع الروابط
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    
+                    // إضافة النشاط للرابط الحالي
+                    this.classList.add('active');
+                    
+                    // الحصول على الصفحة المطلوبة
+                    const pageId = this.getAttribute('data-page');
+                    
+                    // حفظ الصفحة الحالية
+                    currentPage = pageId;
+                    
+                    // تبديل الصفحة
+                    switchPage(pageId);
+                });
+            });
+        }
+
+        // تبديل الصفحات
+        function switchPage(pageId) {
+            // إخفاء جميع الصفحات
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // إظهار الصفحة المطلوبة
+            document.getElementById(pageId).classList.add('active');
+            
+            // تحديث العنوان
+            updatePageTitle(pageId);
+            
+            // إغلاق القائمة في الشاشات الصغيرة
+            if (window.innerWidth <= 1024) {
+                document.querySelector('.sidebar').classList.remove('active');
+            }
+            
+            // تهيئة العناصر الخاصة بكل صفحة
+            switch(pageId) {
+                case 'generator':
+                    initializeGenerator();
+                    break;
+                case 'code-browser':
+                    initializeCodeBrowser();
+                    break;
+                case 'prompts-library':
+                    loadPromptsLibrary();
+                    break;
+                case 'about-developer':
+                    initializeDeveloperPage();
+                    break;
+            }
+            
+            // حفظ الصفحة الحالية
+            currentPage = pageId;
+        }
+
+        // تحديث عنوان الصفحة
+        function updatePageTitle(pageId) {
+            const titles = {
+                'dashboard': 'لوحة التحكم',
+                'generator': 'مولد البرومبتات',
+                'code-browser': 'مستعرض الأكواد',
+                'prompts-library': 'مكتبة البرومبتات',
+                'settings': 'الإعدادات',
+                'about-developer': 'معلومات المطور'
+            };
+            
+            const icons = {
+                'dashboard': 'fa-home',
+                'generator': 'fa-bolt',
+                'code-browser': 'fa-code',
+                'prompts-library': 'fa-book',
+                'settings': 'fa-sliders-h',
+                'about-developer': 'fa-user-secret'
+            };
+            
+            const pageTitle = document.getElementById('pageTitle');
+            pageTitle.innerHTML = `<i class="fas ${icons[pageId]}"></i> ${titles[pageId]}`;
+        }
+
+        // وظيفة الرجوع
+        function goBack() {
+            // الرجوع دائمًا إلى الرئيسية
+            switchPage('dashboard');
+            
+            // تحديث القائمة النشطة
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            document.querySelector('.nav-link[data-page="dashboard"]').classList.add('active');
+        }
+
+        // تهيئة صفحة المطور
+        function initializeDeveloperPage() {
+            // يمكن إضافة أي تهيئة خاصة بصفحة المطور هنا
+            console.log("صفحة معلومات المطور جاهزة!");
+        }
+
+        // تهيئة علامات الثغرات
+        function initializeVulnerabilityTags() {
+            const container = document.getElementById('vulnerabilityTags');
+            container.innerHTML = '';
+            
+            vulnerabilityTypes.forEach(vuln => {
+                const tag = document.createElement('div');
+                tag.className = `tag ${selectedTags.includes(vuln.id) ? 'active' : ''}`;
+                tag.setAttribute('data-vuln', vuln.id);
+                tag.innerHTML = `
+                    <i class="${vuln.icon}" style="color: ${vuln.color}"></i>
+                    ${vuln.name}
+                `;
+                
+                tag.addEventListener('click', function() {
+                    const vulnId = this.getAttribute('data-vuln');
+                    toggleVulnerabilityTag(vulnId);
+                });
+                
+                container.appendChild(tag);
+            });
+        }
+
+        // تبديل اختيار علامة الثغرة
+        function toggleVulnerabilityTag(vulnId) {
+            const index = selectedTags.indexOf(vulnId);
+            const tag = document.querySelector(`.tag[data-vuln="${vulnId}"]`);
+            
+            if (index === -1) {
+                selectedTags.push(vulnId);
+                tag.classList.add('active');
+            } else {
+                selectedTags.splice(index, 1);
+                tag.classList.remove('active');
+            }
+        }
+
+        // اختيار لغة البرمجة
+        function selectLanguage(lang) {
+            currentLanguage = lang;
+            
+            // تحديث الأزرار
+            document.querySelectorAll('.language-option').forEach(option => {
+                option.classList.remove('active');
+            });
+            document.querySelector(`.language-option.language-${lang}`).classList.add('active');
+            
+            // تحديث محرر الأكواد
+            document.getElementById('editorLanguage').textContent = lang.toUpperCase();
+            
+            // تحديث الكود الافتراضي
+            document.getElementById('codeInput').value = codeExamples[lang];
+            
+            // تحديث تظليل الكود
+            highlightCode();
+        }
+
+        // اختيار مستوى الصعوبة
+        function selectLevel(level) {
+            currentLevel = level;
+            
+            // تحديث الأزرار
+            document.querySelectorAll('.tag[data-level]').forEach(tag => {
+                tag.classList.remove('active');
+            });
+            document.querySelector(`.tag[data-level="${level}"]`).classList.add('active');
+        }
+
+        // توليد برومبت
+        function generatePrompt() {
+            const code = document.getElementById('codeInput').value;
+            const description = document.getElementById('description').value;
+            const testType = document.getElementById('testType').value;
+            
+            if (!code.trim() && !description.trim()) {
+                showNotification('يرجى إدخال كود أو وصف على الأقل', 'warning');
+                return;
+            }
+            
+            // عرض مؤشر التحميل
+            showNotification('جارٍ توليد البرومبت...', 'info');
+            
+            // إنشاء البرومنت
+            const prompt = createPromptTemplate(code, description, testType);
+            
+            // عرض النتيجة
+            document.getElementById('generatedPrompt').innerHTML = prompt;
+            document.getElementById('resultCard').style.display = 'block';
+            
+            // حفظ في السجل
+            saveToHistory(prompt);
+            
+            // إظهار إشعار النجاح
+            setTimeout(() => {
+                showNotification('تم توليد البرومبت بنجاح!', 'success');
+            }, 500);
+            
+            // التمرير للنتيجة
+            document.getElementById('resultCard').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // قالب إنشاء البرومبت
+        function createPromptTemplate(code, description, testType) {
+            const levelText = {
+                'beginner': 'مبتدئ',
+                'intermediate': 'متوسط',
+                'advanced': 'متقدم',
+                'expert': 'خبير'
+            };
+            
+            const testTypeText = {
+                'web': 'اختبار تطبيقات الويب',
+                'network': 'اختبار الشبكات',
+                'mobile': 'اختبار التطبيقات المحمولة',
+                'api': 'اختبار واجهات API',
+                'cloud': 'اختبار السحابة',
+                'iot': 'اختبار أجهزة IoT',
+                'social': 'الهندسة الاجتماعية'
+            };
+            
+            const vulnerabilities = selectedTags.map(vulnId => {
+                const vuln = vulnerabilityTypes.find(v => v.id === vulnId);
+                return vuln ? vuln.name : vulnId;
+            }).join(', ');
+            
+            return `# 🛡️ برومبت اختبار اختراق احترافي
+## 📋 معلومات البرومبت
+- **اللغة:** ${currentLanguage.toUpperCase()}
+- **المستوى:** ${levelText[currentLevel]}
+- **نوع الاختبار:** ${testTypeText[testType]}
+- **الثغرات المستهدفة:** ${vulnerabilities || 'جميع الثغرات'}
+
+## 🎯 المهمة
+أنت خبير في اختبار الاختراق والأمن السيبراني. مهمتك هي تحليل الكود التالي وتقديم تقرير مفصل عن الثغرات الأمنية وإجراء اختبار شامل.
+
+## 📝 الوصف الإضافي
+${description || 'لا يوجد وصف إضافي'}
+
+## 💻 الكود المراد تحليله
+\`\`\`${currentLanguage}
+${code}
+\`\`\`
+
+## 🔍 خطوات التحليل المطلوبة
+### المرحلة 1: اكتشاف الثغرات
+1. فحص كامل للكود لاكتشاف نقاط الضعف
+2. تحديد أنواع الثغرات (${vulnerabilities})
+3. تقييم مستوى خطورة كل ثغرة
+
+### المرحلة 2: إجراء الاختبارات
+1. اختبار SQL Injection
+2. اختبار Cross-Site Scripting (XSS)
+3. اختبار CSRF
+4. اختبار المصادقة والصلاحيات
+5. اختبار إدارة الجلسات
+6. اختبار معالجة الملفات
+
+### المرحلة 3: التقرير والتوصيات
+1. كتابة تقرير مفصل بالنتائج
+2. تقديم أمثلة على الهجمات المحتملة
+3. اقتراح إصلاحات فورية
+4. تقديم أفضل الممارسات للوقاية
+5. تقدير مستوى الخطر العام
+
+## 🎓 مستوى التفاصيل المطلوب
+${getLevelDetails(currentLevel)}
+
+## 📊 الناتج المتوقع
+- تقرير مفصل يغطي جميع النقاط أعلاه
+- أمثلة عملية على الثغرات المكتشفة
+- خطوات تصحيح مفصلة
+- توصيات أمنية شاملة
+
+## ⚠️ ملاحظات مهمة
+1. هذا البرومبت للأغراض التعليمية والبحثية فقط
+2. يجب الحصول على إذن كتابي قبل اختبار أي نظام
+3. الالتزام بالقوانين واللوائح المحلية والدولية
+4. الحفاظ على السرية والخصوصية
+
+---
+تم إنشاء هذا البرومبت بواسطة **AhmedPro** - مولد برومبتات الأمن السيبراني الاحترافي
+التاريخ: ${new Date().toLocaleDateString('ar-EG')}
+الوقت: ${new Date().toLocaleTimeString('ar-EG')}`;
+        }
+
+        // الحصول على تفاصيل المستوى
+        function getLevelDetails(level) {
+            const details = {
+                'beginner': '• شرح أساسي للثغرات\n• أمثلة بسيطة\n• إصلاحات أساسية\n• نصائح عامة',
+                'intermediate': '• شرح متعمق للثغرات\n• أمثلة متوسطة التعقيد\n• إصلاحات مفصلة\n• أفضل الممارسات',
+                'advanced': '• تحليل عميق للثغرات\n• أمثلة معقدة\n• إصلاحات متقدمة\n• تحليل المخاطر\n• اختبارات متقدمة',
+                'expert': '• تحليل متكامل\n• سيناريوهات واقعية\n• حلول مبتكرة\n• تقييم مخاطر متقدم\n• اختبارات شاملة'
+            };
+            
+            return details[level] || details['intermediate'];
+        }
+
+        // نسخ البرومبت
+        function copyPrompt() {
+            const promptText = document.getElementById('generatedPrompt').textContent;
+            navigator.clipboard.writeText(promptText).then(() => {
+                showNotification('تم نسخ البرومبت بنجاح!', 'success');
+            });
+        }
+
+        // حفظ البرومبت
+        function savePrompt() {
+            const prompt = document.getElementById('generatedPrompt').textContent;
+            const title = `برومبت ${currentLanguage} - ${new Date().toLocaleDateString()}`;
+            
+            savedPrompts.push({
+                id: Date.now(),
+                title: title,
+                content: prompt,
+                language: currentLanguage,
+                level: currentLevel,
+                date: new Date().toISOString()
+            });
+            
+            localStorage.setItem('Ahmedpro_saved_prompts', JSON.stringify(savedPrompts));
+            showNotification('تم حفظ البرومبت بنجاح!', 'success');
+        }
+
+        // تحميل البرومبت
+        function downloadPrompt() {
+            const prompt = document.getElementById('generatedPrompt').textContent;
+            const blob = new Blob([prompt], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            
+            a.href = url;
+            a.download = `Ahmedpro_prompt_${Date.now()}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            showNotification('تم تحميل البرومبت بنجاح!', 'success');
+        }
+
+        // مشاركة البرومبت
+        function sharePrompt() {
+            if (navigator.share) {
+                const prompt = document.getElementById('generatedPrompt').textContent;
+                navigator.share({
+                    title: 'برومبت أمن سيبراني - AhmedPro',
+                    text: prompt.substring(0, 100) + '...',
+                    url: window.location.href
+                });
+            } else {
+                copyPrompt();
+                showNotification('تم نسخ البرومبت للمشاركة!', 'info');
+            }
+        }
+
+        // حفظ في السجل
+        function saveToHistory(prompt) {
+            promptHistory.unshift({
+                id: Date.now(),
+                prompt: prompt.substring(0, 200) + '...',
+                fullPrompt: prompt,
+                date: new Date().toISOString()
+            });
+            
+            // الاحتفاظ بآخر 50 برومبت فقط
+            if (promptHistory.length > 50) {
+                promptHistory.pop();
+            }
+            
+            localStorage.setItem('Ahmedpro_prompt_history', JSON.stringify(promptHistory));
+        }
+
+        // تهيئة متصفح الأكواد
+        function initializeCodeBrowser() {
+            const container = document.getElementById('codeTabs');
+            container.innerHTML = '';
+            
+            Object.keys(codeExamples).forEach((lang, index) => {
+                const tab = document.createElement('button');
+                tab.className = `code-tab ${index === 0 ? 'active' : ''}`;
+                tab.textContent = getLanguageName(lang);
+                tab.onclick = () => showCodeExample(lang);
+                container.appendChild(tab);
+            });
+            
+            // عرض أول مثال
+            showCodeExample('php');
+        }
+
+        // عرض مثال الكود
+        function showCodeExample(lang) {
+            const container = document.getElementById('codeDisplay');
+            const code = codeExamples[lang];
+            
+            // تحديث الأزرار النشطة
+            document.querySelectorAll('.code-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.code-tab').forEach(tab => {
+                if (tab.textContent === getLanguageName(lang)) {
+                    tab.classList.add('active');
+                }
+            });
+            
+            // عرض الكود مع التظليل
+            container.innerHTML = `
+                <div class="code-editor">
+                    <div class="editor-header">
+                        <div class="editor-title">
+                            <i class="fas fa-file-code"></i>
+                            مثال على كود ${getLanguageName(lang)} يحتوي على ثغرات أمنية
+                        </div>
+                    </div>
+                    <div class="editor-content">
+                        <pre><code class="language-${getPrismLanguage(lang)}">${escapeHtml(code)}</code></pre>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 1.5rem; padding: 1.5rem; background: rgba(59, 130, 246, 0.1); border-radius: var(--radius-lg); border-right: 4px solid var(--primary-500);">
+                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 0.5rem;">
+                        <i class="fas fa-lightbulb" style="color: var(--primary-500); font-size: 1.25rem;"></i>
+                        <h3 style="color: var(--primary-500); font-weight: 600;">نقاط التعلم</h3>
+                    </div>
+                    <ul style="color: var(--text-secondary); line-height: 1.8; padding-right: 1rem;">
+                        ${getCodeLearningPoints(lang)}
+                    </ul>
+                </div>
+            `;
+            
+            // إعادة تطبيق تظليل الكود
+            Prism.highlightAll();
+        }
+
+        // تحليل الكود
+        function analyzeCode() {
+            const activeTab = document.querySelector('.code-tab.active');
+            const lang = getLanguageFromName(activeTab.textContent);
+            const code = codeExamples[lang];
+            
+            document.getElementById('codeInput').value = code;
+            selectLanguage(lang);
+            switchPage('generator');
+            
+            showNotification('تم تحميل الكود للتحليل', 'info');
+        }
+
+        // توليد برومنت من الكود
+        function generateFromCode() {
+            const activeTab = document.querySelector('.code-tab.active');
+            const lang = getLanguageFromName(activeTab.textContent);
+            const code = codeExamples[lang];
+            
+            document.getElementById('codeInput').value = code;
+            document.getElementById('description').value = 'تحليل شامل للثغرات الأمنية في هذا الكود';
+            selectLanguage(lang);
+            switchPage('generator');
+            
+            setTimeout(() => {
+                generatePrompt();
+            }, 500);
+        }
+
+        // تحميل مكتبة البرومبتات
+        function loadPromptsLibrary() {
+            const container = document.getElementById('promptsGrid');
+            container.innerHTML = '';
+            
+            promptTemplates.forEach(prompt => {
+                const card = document.createElement('div');
+                card.className = 'prompt-card';
+                card.innerHTML = `
+                    <div class="prompt-meta">
+                        <span class="prompt-badge">${getLanguageName(prompt.language)}</span>
+                        <span class="level-badge level-${prompt.level}">
+                            ${getLevelName(prompt.level)}
+                        </span>
+                    </div>
+                    <h3 style="margin-bottom: 1rem; color: var(--text-primary);">${prompt.title}</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem; line-height: 1.6;">${prompt.description}</p>
+                    <div class="btn-group">
+                        <button class="btn btn-primary btn-sm" onclick="usePromptTemplate(${prompt.id})">
+                            <i class="fas fa-play"></i> استخدام
+                        </button>
+                        <button class="btn btn-secondary btn-sm" onclick="previewPromptTemplate(${prompt.id})">
+                            <i class="fas fa-eye"></i> معاينة
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // استخدام قالب برومبت
+        function usePromptTemplate(id) {
+            const template = promptTemplates.find(p => p.id === id);
+            if (!template) return;
+            
+            document.getElementById('codeInput').value = template.code;
+            selectLanguage(template.language);
+            selectLevel(template.level);
+            switchPage('generator');
+            
+            showNotification('تم تحميل القالب بنجاح!', 'success');
+        }
+
+        // معاينة قالب برومبت
+        function previewPromptTemplate(id) {
+            const template = promptTemplates.find(p => p.id === id);
+            if (!template) return;
+            
+            const preview = template.template.replace('{code}', template.code);
+            
+            document.getElementById('generatedPrompt').innerHTML = preview;
+            document.getElementById('resultCard').style.display = 'block';
+            switchPage('generator');
+            
+            // التمرير للنتيجة
+            setTimeout(() => {
+                document.getElementById('resultCard').scrollIntoView({ behavior: 'smooth' });
+            }, 100);
+        }
+
+        // تهيئة المولد
+        function initializeGenerator() {
+            highlightCode();
+        }
+
+        // تظليل الكود
+        function highlightCode() {
+            const codeInput = document.getElementById('codeInput');
+            const lang = getPrismLanguage(currentLanguage);
+            
+            // يمكن إضافة تظليل الكود هنا إذا لزم الأمر
+        }
+
+        // مسح الكود
+        function clearCode() {
+            document.getElementById('codeInput').value = '';
+            showNotification('تم مسح الكود', 'info');
+        }
+
+        // تنسيق الكود
+        function formatCode() {
+            const codeInput = document.getElementById('codeInput');
+            const code = codeInput.value;
+            
+            try {
+                // تنسيق بسيط للكود
+                const formatted = code
+                    .replace(/\n\s*\n/g, '\n\n')
+                    .replace(/\t/g, '    ')
+                    .replace(/^\s+$/gm, '');
+                
+                codeInput.value = formatted;
+                showNotification('تم تنسيق الكود', 'success');
+            } catch (e) {
+                showNotification('تعذر تنسيق الكود', 'warning');
+            }
+        }
+
+        // تغيير السمة
+        function changeTheme(theme) {
+            // إزالة جميع السمات
+            document.body.classList.remove('theme-light', 'theme-dark', 'theme-blue', 'theme-purple');
+            
+            // إضافة السمة الجديدة
+            document.body.classList.add(`theme-${theme}`);
+            currentTheme = theme;
+            
+            // تحديث الأزرار النشطة
+            document.querySelectorAll('.theme-option').forEach(option => {
+                option.classList.remove('active');
+            });
+            document.querySelector(`.theme-option.theme-${theme}`).classList.add('active');
+            
+            // حفظ الإعدادات
+            saveSettings();
+            
+            showNotification(`تم التبديل إلى السمة ${theme === 'light' ? 'الفاتحة' : theme === 'dark' ? 'المظلمة' : theme === 'blue' ? 'الزرقاء' : 'الأرجوانية'}`, 'info');
+        }
+
+        // حفظ الإعدادات
+        function saveSettings() {
+            const settings = {
+                theme: currentTheme,
+                defaultLanguage: document.getElementById('defaultLanguage').value,
+                autoSave: document.getElementById('autoSave').checked,
+                backup: document.getElementById('backup').checked,
+                notifications: document.getElementById('notifications').checked
+            };
+            
+            localStorage.setItem('Ahmedpro_settings', JSON.stringify(settings));
+            showNotification('تم حفظ الإعدادات بنجاح!', 'success');
+        }
+
+        // تحميل الإعدادات
+        function loadSettings() {
+            const saved = localStorage.getItem('Ahmedpro_settings');
+            if (saved) {
+                const settings = JSON.parse(saved);
+                
+                // تطبيق الإعدادات
+                changeTheme(settings.theme);
+                document.getElementById('defaultLanguage').value = settings.defaultLanguage;
+                document.getElementById('autoSave').checked = settings.autoSave;
+                document.getElementById('backup').checked = settings.backup;
+                document.getElementById('notifications').checked = settings.notifications;
+            }
+            
+            // تحمير البرومبتات المحفوظة
+            const savedPromptsData = localStorage.getItem('Ahmedpro_saved_prompts');
+            if (savedPromptsData) {
+                savedPrompts = JSON.parse(savedPromptsData);
+            }
+            
+            // تحميل سجل البرومبتات
+            const historyData = localStorage.getItem('Ahmedpro_prompt_history');
+            if (historyData) {
+                promptHistory = JSON.parse(historyData);
+            }
+        }
+
+        // إعادة تعيين الإعدادات
+        function resetSettings() {
+            if (confirm('هل أنت متأكد من إعادة تعيين جميع الإعدادات؟')) {
+                localStorage.removeItem('Ahmedpro_settings');
+                location.reload();
+            }
+        }
+
+        // تصفية البرومبتات
+        function filterPrompts() {
+            showNotification('خاصية التصفية قيد التطوير', 'info');
+        }
+
+        // بحث البرومبتات
+        function searchPrompts() {
+            showNotification('خاصية البحث قيد التطوير', 'info');
+        }
+
+        // تحميل أمثلة الأكواد
+        function loadCodeExamples() {
+            // تم التحميل مسبقاً في المتغيرات
+        }
+
+        // إظهار الإشعارات
+        function showNotification(message, type = 'info') {
+            const notification = document.getElementById('notification');
+            const icon = document.getElementById('notificationIcon');
+            const text = document.getElementById('notificationText');
+            
+            // تعيين النص
+            text.textContent = message;
+            
+            // تعيين الأيقونة بناءً على النوع
+            switch(type) {
+                case 'success':
+                    icon.className = 'notification-icon fas fa-check-circle';
+                    notification.style.background = 'linear-gradient(135deg, #10b981, #34d399)';
+                    break;
+                case 'warning':
+                    icon.className = 'notification-icon fas fa-exclamation-triangle';
+                    notification.style.background = 'linear-gradient(135deg, #f59e0b, #fbbf24)';
+                    break;
+                case 'danger':
+                    icon.className = 'notification-icon fas fa-times-circle';
+                    notification.style.background = 'linear-gradient(135deg, #ef4444, #f87171)';
+                    break;
+                default:
+                    icon.className = 'notification-icon fas fa-info-circle';
+                    notification.style.background = 'linear-gradient(135deg, #3b82f6, #60a5fa)';
+            }
+            
+            // إظهار الإشعار
+            notification.classList.add('show');
+            
+            // إخفاء الإشعار بعد 5 ثوانٍ
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 5000);
+        }
+
+        // وظائف مساعدة
+        function getLanguageName(lang) {
+            const names = {
+                'php': 'PHP',
+                'python': 'Python',
+                'javascript': 'JavaScript',
+                'java': 'Java',
+                'csharp': 'C#',
+                'go': 'Go'
+            };
+            return names[lang] || lang;
+        }
+
+        function getLanguageFromName(name) {
+            const languages = {
+                'PHP': 'php',
+                'Python': 'python',
+                'JavaScript': 'javascript',
+                'Java': 'java',
+                'C#': 'csharp',
+                'Go': 'go'
+            };
+            return languages[name] || 'php';
+        }
+
+        function getPrismLanguage(lang) {
+            const prismMap = {
+                'php': 'php',
+                'python': 'python',
+                'javascript': 'javascript',
+                'java': 'java',
+                'csharp': 'csharp',
+                'go': 'go'
+            };
+            return prismMap[lang] || 'php';
+        }
+
+        function getLevelName(level) {
+            const names = {
+                'beginner': 'مبتدئ',
+                'intermediate': 'متوسط',
+                'advanced': 'متقدم',
+                'expert': 'خبير'
+            };
+            return names[level] || level;
+        }
+
+        function escapeHtml(text) {
+            return text
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function getCodeLearningPoints(lang) {
+            const points = {
+                'php': `
+                    <li>ثغرات SQL Injection في الاستعلامات</li>
+                    <li>مشاكل XSS في عرض البيانات</li>
+                    <li>مشاكل المصادقة والصلاحيات</li>
+                    <li>مشاكل في تضمين الملفات</li>
+                `,
+                'python': `
+                    <li>حقن الأوامر في الدوال النظامية</li>
+                    <li>مشاكل في التشفير والخوارزميات</li>
+                    <li>تقييم المدخلات باستخدام eval</li>
+                    <li>مشاكل في إدارة الملفات</li>
+                `,
+                'javascript': `
+                    <li>ثغرات XSS في DOM</li>
+                    <li>مشاكل في تخزين البيانات</li>
+                    <li>مشاكل CORS و CSRF</li>
+                    <li>مشاكل في التوكنات والمصادقة</li>
+                `,
+                'java': `
+                    <li>SQL Injection في JDBC</li>
+                    <li>مشاكل التشفير وإدارة المفاتيح</li>
+                    <li>مشاكل الصلاحيات والسياسات</li>
+                    <li>مشاكل في معالجة المدخلات</li>
+                `
+            };
+            
+            return points[lang] || points['php'];
+        }
+
+        // تهيئة الكود عند التحميل
+        window.onload = initializeApp;
+    </script>
+</body>
+  </html>
